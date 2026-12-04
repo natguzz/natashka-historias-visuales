@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sobre Natalia Guzmán — Fotógrafa de moda y creadora de NATASHKA Historias Visuales en Santa Cruz de la Sierra, Bolivia.">
+  <title>Sobre mí — Natashka Historias Visuales</title>
+
+  <!-- Tipografías editoriales: Bodoni Moda (titulares) y DM Sans (interfaz y textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Header compartido -->
+  <header class="site-header" id="inicio-header">
+    <div class="site-header__inner container">
+      <a class="brand" href="index.html" aria-label="NATASHKA — Historias Visuales, ir al inicio">
+        <span class="brand__name">NATASHKA</span>
+        <span class="brand__tagline">Historias Visuales</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="navegacion-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="menu-toggle__label">Menú</span>
+        <span class="menu-toggle__icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="navegacion-principal" aria-label="Navegación principal">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Inicio</a></li>
+          <li><a class="site-nav__link" href="portafolio.html">Portafolio</a></li>
+          <li><a class="site-nav__link" href="proyectos.html">Proyectos</a></li>
+          <li><a class="site-nav__link is-active" href="sobre-mi.html" aria-current="page">Sobre mí</a></li>
+          <li><a class="site-nav__link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Retrato e introducción personal (Fondo Marfil) -->
+    <section class="about-hero" aria-labelledby="sobre-mi-titulo-pagina">
+      <div class="about-hero__inner container">
+        <div class="about-hero__content" data-reveal>
+          <span class="section-eyebrow">Detrás de la cámara</span>
+          <h1 class="about-hero__title" id="sobre-mi-titulo-pagina">
+            Natalia <em>Guzmán</em>
+          </h1>
+          <p class="about-hero__role">
+            Fotógrafa de moda &amp; narradora visual · Santa Cruz de la Sierra, Bolivia
+          </p>
+          <p class="about-hero__lead">
+            <strong>NATASHKA — Historias Visuales</strong> nace de la convicción de que la moda no termina en la prenda ni en la pasarela: cobra sentido en las personas, los gestos y los instantes irrepetibles que rodean cada creación.
+          </p>
+          <p class="about-hero__text">
+            Mi trabajo se mueve entre la fotografía editorial y la crónica documental. Me interesa observar de cerca el proceso creativo, acompañar a diseñadores, modelos y equipos de producción, y traducir su esfuerzo en imágenes con honestidad, atmósfera y elegancia contemporánea.
+          </p>
+        </div>
+
+        <div class="about-hero__media" data-reveal>
+          <figure class="editorial-media editorial-media--about" data-photo-slot="images/about-me.jpg">
+            <!-- <img src="images/about-me.jpg" alt="Retrato de Natalia Guzmán, fotógrafa de NATASHKA Historias Visuales" class="editorial-media__img" loading="eager" decoding="async"> -->
+            <div class="editorial-media__placeholder" aria-hidden="true">
+              <div class="placeholder-frame">
+                <span class="placeholder-frame__plate">SOBRE MÍ · RETRATO</span>
+                <span class="placeholder-frame__title">Natalia Guzmán</span>
+                <span class="placeholder-frame__hint">Retrato personal con cámara o en estudio · Vertical (4:5)</span>
+                <code class="placeholder-frame__path">images/about-me.jpg</code>
+              </div>
+            </div>
+            <figcaption class="editorial-media__caption">
+              <span>Natalia Guzmán · Fotografía &amp; Dirección</span>
+              <span class="editorial-media__caption-accent">SCZ · BO</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mirada fotográfica y enfoque documental (Fondo Beige) -->
+    <section class="about-approach" aria-labelledby="mirada-titulo">
+      <div class="about-approach__inner container">
+        <div class="about-approach__media" data-reveal>
+          <figure class="editorial-media editorial-media--presentation" data-photo-slot="images/about-working.jpg">
+            <!-- <img src="images/about-working.jpg" alt="Natalia Guzmán fotografiando detrás de escena" class="editorial-media__img" loading="lazy" decoding="async"> -->
+            <div class="editorial-media__placeholder" aria-hidden="true">
+              <div class="placeholder-frame">
+                <span class="placeholder-frame__plate">MIRADA DOCUMENTAL</span>
+                <span class="placeholder-frame__title">En el Backstage</span>
+                <span class="placeholder-frame__hint">Fotografía en acción durante sesión o desfile · Horizontal (5:4)</span>
+                <code class="placeholder-frame__path">images/about-working.jpg</code>
+              </div>
+            </div>
+            <figcaption class="editorial-media__caption">
+              <span>Documentar sin interrumpir el pulso real</span>
+              <span class="editorial-media__caption-accent">Enfoque</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="about-approach__body" data-reveal>
+          <span class="section-eyebrow">Enfoque Documental</span>
+          <h2 class="about-approach__title" id="mirada-titulo">
+            Observar lo que ocurre <span class="accent-italic">cuando nadie posa.</span>
+          </h2>
+          <p class="about-approach__text">
+            Más que buscar perfección artificial, me atrae la tensión viva del momento: el silencio previo a salir a pasarela, la concentración frente al espejo del backstage, la textura exacta de un tejido bajo la luz del día o el vínculo de confianza entre quien diseña y quien viste la pieza.
+          </p>
+          <p class="about-approach__text">
+            Aporto una mirada discreta y respetuosa dentro de cada rodaje o evento. Creo que las fotografías de moda más memorables conservan algo humano, espontáneo y atemporal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria e intereses (Fondo Marfil) -->
+    <section class="about-pillars" aria-labelledby="trayectoria-titulo">
+      <div class="container">
+        <div class="about-pillars__header" data-reveal>
+          <span class="section-eyebrow">Trayectoria &amp; Intereses</span>
+          <h2 class="about-pillars__title" id="trayectoria-titulo">
+            Camino creativo y territorios de interés
+          </h2>
+        </div>
+
+        <div class="about-pillars__grid" data-reveal>
+          <div class="pillar-column">
+            <h3 class="pillar-column__heading">Trayectoria en la escena local</h3>
+            <p class="pillar-column__text">
+              Desde Santa Cruz de la Sierra colaboro con diseñadores de autor, marcas independientes, modelos, estilistas y productoras de eventos de moda, construyendo piezas visuales que funcionan tanto como memoria documental como carta de presentación editorial.
+            </p>
+            <ul class="pillar-list">
+              <li>Cobertura documental de desfiles, pasarelas y eventos de moda.</li>
+              <li>Registro de fittings, pruebas de vestuario y procesos en atelier.</li>
+              <li>Producción de sesiones editoriales para colecciones y campañas.</li>
+              <li>Retratos de talento, modelos y creativos de la industria local.</li>
+            </ul>
+          </div>
+
+          <div class="pillar-column">
+            <h3 class="pillar-column__heading">Intereses y búsquedas visuales</h3>
+            <p class="pillar-column__text">
+              Me inspiran las publicaciones independientes de moda, la fotografía documental contemporánea y el diálogo entre vestuario, luz natural y carácter personal.
+            </p>
+            <ul class="pillar-list">
+              <li>Narrativas visuales secuenciales pensadas como páginas de revista.</li>
+              <li>Detalles textiles, oficios artesanales y construcción de prendas.</li>
+              <li>Luz natural, encuadres expresivos y composición asimétrica.</li>
+              <li>Historias detrás de escena que visibilizan a todo el equipo creativo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierre editorial (Fondo Beige) -->
+    <section class="page-closing page-closing--beige" aria-labelledby="sobre-mi-cierre">
+      <div class="page-closing__inner container" data-reveal>
+        <div>
+          <span class="section-eyebrow section-eyebrow--wine">Trabajemos juntos</span>
+          <h2 class="page-closing__title" id="sobre-mi-cierre">
+            Conoce mis series o conversemos sobre tu próximo proyecto.
+          </h2>
+        </div>
+        <div class="page-closing__actions">
+          <a class="editorial-link" href="portafolio.html">
+            <span>Explorar portafolio</span>
+            <span class="editorial-link__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="contact__cta" href="contacto.html">
+            <span>Ir a Contacto</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer compartido -->
+  <footer class="site-footer">
+    <div class="site-footer__inner container">
+      <div class="site-footer__identity">
+        <p class="site-footer__brand">NATASHKA — Historias Visuales</p>
+        <p class="site-footer__location">Santa Cruz de la Sierra, Bolivia</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Navegación en pie de página">
+        <ul class="site-footer__links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="portafolio.html">Portafolio</a></li>
+          <li><a href="proyectos.html">Proyectos</a></li>
+          <li><a href="sobre-mi.html">Sobre mí</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <p class="site-footer__copy">
+        &copy; <span id="current-year">2026</span> NATASHKA — Historias Visuales. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

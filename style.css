@@ -1,1 +1,2222 @@
-/* Estilos del proyecto Natashka Historias Visuales */
+/* ==========================================================================
+   NATASHKA — Historias Visuales
+   Hoja de estilos editorial (Página de Inicio)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables de identidad visual (Paleta obligatoria y tipografía)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Paleta cromática oficial */
+  --color-beige: #E8E2D8;       /* Beige principal: fondo predominante */
+  --color-warm-gray: #C8BFB2;   /* Gris cálido: separadores, detalles y superficies secundarias */
+  --color-ivory: #F6F3ED;       /* Marfil: fondo claro predominante */
+  --color-wine: #722F3E;        /* Rojo vino: acento de identidad */
+  --color-wine-deep: #481C29;   /* Vino profundo: contraste y estados activos */
+  --color-ink: #201D1C;         /* Negro cálido: tipografía, titulares y bloques oscuros */
+
+  /* Tonos derivados sutiles para líneas finas y jerarquía */
+  --color-ink-muted: rgba(32, 29, 28, 0.72);
+  --color-ink-soft: rgba(32, 29, 28, 0.52);
+  --color-hairline: rgba(32, 29, 28, 0.14);
+  --color-hairline-strong: rgba(32, 29, 28, 0.28);
+
+  /* Familias tipográficas con respaldos editoriales */
+  --font-display: 'Bodoni Moda', 'Didot', 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', 'Helvetica Neue', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Escala y ritmo espacial */
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(4.5rem, 8.5vw, 8.5rem);
+  --header-height: 82px;
+
+  /* Transiciones sutiles */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 240ms var(--ease-editorial);
+  --transition-slow: 600ms var(--ease-editorial);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset base y accesibilidad
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: clamp(0.96rem, 0.92rem + 0.2vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.68;
+  letter-spacing: 0.005em;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Foco visible claro para navegación por teclado */
+:focus-visible {
+  outline: 2px solid var(--color-wine);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-ink);
+  color: var(--color-ivory);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* --------------------------------------------------------------------------
+   3. Elementos tipográficos y enlaces editoriales compartidos
+   -------------------------------------------------------------------------- */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  margin-bottom: 1.1rem;
+}
+
+.section-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.6rem;
+  height: 1px;
+  background-color: var(--color-wine);
+}
+
+.section-eyebrow--wine {
+  color: var(--color-wine);
+}
+
+.accent-italic {
+  font-style: italic;
+  color: var(--color-wine);
+  font-weight: 400;
+}
+
+.accent-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--color-wine);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-block: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-hairline-strong);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-wine);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
+}
+
+.editorial-link__arrow {
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+
+.editorial-link:hover,
+.editorial-link:focus-visible {
+  color: var(--color-wine);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.editorial-link:hover .editorial-link__arrow,
+.editorial-link:focus-visible .editorial-link__arrow {
+  transform: translateX(4px);
+}
+
+.editorial-link--subtle {
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. Contenedores fotográficos y espacios provisionales elegantes
+   -------------------------------------------------------------------------- */
+.editorial-media {
+  position: relative;
+  width: 100%;
+}
+
+/* Marco con proporción definida para evitar saltos de maquetación */
+.editorial-media--hero,
+.editorial-media--presentation,
+.editorial-media--runway,
+.editorial-media--backstage,
+.editorial-media--editorial,
+.editorial-media--about {
+  --media-ratio: 4 / 5;
+}
+
+.editorial-media--hero { --media-ratio: 4 / 5; }
+.editorial-media--presentation { --media-ratio: 5 / 4; }
+.editorial-media--runway { --media-ratio: 3 / 4; }
+.editorial-media--backstage { --media-ratio: 16 / 10; }
+.editorial-media--editorial { --media-ratio: 4 / 5; }
+.editorial-media--about { --media-ratio: 4 / 5; }
+
+.editorial-media__img,
+.editorial-media__placeholder {
+  width: 100%;
+  aspect-ratio: var(--media-ratio);
+}
+
+.editorial-media__img {
+  position: relative;
+  z-index: 2;
+  object-fit: cover;
+  object-position: center;
+  background-color: var(--color-beige);
+  transition: transform var(--transition-slow);
+}
+
+.editorial-media.has-loaded-image .editorial-media__placeholder {
+  display: none;
+}
+
+/* Espacio provisional editorial mientras se incorporan las fotografías locales */
+.editorial-media__placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background:
+    linear-gradient(155deg, #F6F3ED 0%, #E8E2D8 100%);
+  border: 1px solid var(--color-warm-gray);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+/* Líneas editoriales sutiles de encuadre fotográfico (marcas de corte) */
+.editorial-media__placeholder::before,
+.editorial-media__placeholder::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.editorial-media__placeholder::before {
+  inset: 14px;
+  border: 1px solid rgba(32, 29, 28, 0.08);
+}
+
+.editorial-media__placeholder::after {
+  top: 14px;
+  right: 14px;
+  width: 18px;
+  height: 18px;
+  border-top: 1px solid var(--color-wine);
+  border-right: 1px solid var(--color-wine);
+  opacity: 0.75;
+}
+
+.placeholder-frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  max-width: 24rem;
+}
+
+.placeholder-frame__plate {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+}
+
+.placeholder-frame__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.placeholder-frame__hint {
+  font-size: 0.82rem;
+  color: var(--color-ink-muted);
+  line-height: 1.45;
+}
+
+.placeholder-frame__path {
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(32, 29, 28, 0.16);
+  background-color: rgba(246, 243, 237, 0.75);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+}
+
+.editorial-media__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  border-bottom: 1px solid transparent;
+}
+
+.editorial-media__caption-accent {
+  color: var(--color-wine);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   5. A. HEADER — Navegación editorial
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-hairline);
+  transition: border-color var(--transition-fast);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: rgba(246, 243, 237, 0.94);
+  backdrop-filter: blur(8px);
+  transition: background-color var(--transition-fast);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--color-warm-gray);
+}
+
+.site-header.is-scrolled::before {
+  background-color: rgba(246, 243, 237, 0.98);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 0.85rem;
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  z-index: 120;
+}
+
+.brand__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.15rem + 0.65vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: var(--color-ink);
+}
+
+.brand__tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.brand__tagline::before {
+  content: '';
+  width: 0.9rem;
+  height: 1px;
+  background-color: var(--color-wine);
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.4rem, 2.5vw, 2.5rem);
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  transition: color var(--transition-fast);
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-wine);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible,
+.site-nav__link.is-active {
+  color: var(--color-ink);
+}
+
+.site-nav__link.is-active::after,
+.site-nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+.site-nav__link.is-active {
+  color: var(--color-wine);
+}
+
+/* Botón menú móvil */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+  z-index: 120;
+  padding: 0.4rem 0.2rem;
+}
+
+.menu-toggle__label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.menu-toggle__icon {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 22px;
+  height: 16px;
+}
+
+.menu-toggle__icon span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-ink);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:first-child {
+  transform: translateY(3px) rotate(45deg);
+  background-color: var(--color-wine);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+  background-color: var(--color-wine);
+}
+
+/* --------------------------------------------------------------------------
+   6. B. HERO PRINCIPAL — Portada editorial asimétrica
+   -------------------------------------------------------------------------- */
+.hero {
+  background-color: var(--color-ivory);
+  padding-block: clamp(2.5rem, 5vw, 4.75rem) clamp(3.5rem, 7vw, 6.5rem);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.hero__content {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 1rem;
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.4rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.4rem);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.location-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.location-tag__dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-wine);
+}
+
+.issue-tag {
+  color: var(--color-ink-soft);
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--color-warm-gray);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 4.6vw, 4.65rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--color-wine);
+}
+
+.hero__subtitle {
+  max-width: 34ch;
+  font-size: clamp(0.98rem, 1.1vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.hero__media {
+  grid-column: 6 / 13;
+}
+
+/* --------------------------------------------------------------------------
+   7. C. PRESENTACIÓN — Manifiesto y composición asimétrica
+   -------------------------------------------------------------------------- */
+.presentation {
+  background-color: var(--color-beige);
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.presentation__header {
+  max-width: 56rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.presentation__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.presentation__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: end;
+}
+
+.presentation__media {
+  grid-column: 1 / 7;
+}
+
+.presentation__body {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  padding-bottom: 0.75rem;
+}
+
+.presentation__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.6vw, 1.6rem);
+  line-height: 1.38;
+  color: var(--color-ink);
+}
+
+.presentation__text {
+  color: var(--color-ink-muted);
+}
+
+.presentation__notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-warm-gray);
+}
+
+.editorial-note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.editorial-note__label {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+  font-weight: 500;
+}
+
+.editorial-note__value {
+  font-size: 0.88rem;
+  color: var(--color-ink);
+}
+
+/* --------------------------------------------------------------------------
+   8. D. TRABAJOS DESTACADOS — Composición de revista sin tarjetas genéricas
+   -------------------------------------------------------------------------- */
+.featured {
+  background-color: var(--color-ivory);
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.featured__header {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem 3rem;
+  align-items: end;
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.featured__header > div {
+  grid-column: 1 / 7;
+}
+
+.featured__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.7vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.featured__intro {
+  grid-column: 8 / 13;
+  color: var(--color-ink-muted);
+  font-size: 0.96rem;
+}
+
+/* Maquetación editorial asimétrica (combinación de verticales y horizontales) */
+.editorial-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3rem, 6vw, 5.5rem) clamp(1.5rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+.spread-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+/* 01. Pasarela: vertical protagonista izquierda */
+.spread-item--runway {
+  grid-column: 1 / 7;
+}
+
+/* 02. Backstage: horizontal desplazada a la derecha */
+.spread-item--backstage {
+  grid-column: 7 / 13;
+  margin-top: clamp(2rem, 7vw, 6.5rem);
+}
+
+/* 03. Editoriales: composición horizontal + vertical integrada a lo ancho */
+.spread-item--editorial {
+  grid-column: 2 / 12;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-top: clamp(1rem, 2.5vw, 2.25rem);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.spread-item--editorial .editorial-media {
+  grid-column: 1 / 7;
+}
+
+.spread-item--editorial .spread-item__content {
+  grid-column: 7 / 11;
+}
+
+.spread-item__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.spread-item__num {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--color-wine);
+}
+
+.spread-item__tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.spread-item__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.8vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-top: 0.55rem;
+}
+
+.spread-item__desc {
+  color: var(--color-ink-muted);
+  max-width: 40ch;
+  margin-top: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.spread-item:hover .editorial-media__img {
+  transform: scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   9. E. SOBRE MÍ — Natalia Guzmán
+   -------------------------------------------------------------------------- */
+.about {
+  background-color: var(--color-beige);
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.about__content {
+  grid-column: 1 / 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: 0.9rem;
+}
+
+.about__name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+  margin-bottom: 1.65rem;
+}
+
+.about__text {
+  color: var(--color-ink-muted);
+  max-width: 48ch;
+  margin-bottom: 1.15rem;
+}
+
+.about__actions {
+  margin-top: 1rem;
+}
+
+.about__media {
+  grid-column: 8 / 13;
+}
+
+/* --------------------------------------------------------------------------
+   10. F. CONTACTO — Invitación editorial con acento rojo vino
+   -------------------------------------------------------------------------- */
+.contact {
+  background-color: var(--color-ivory);
+  padding-block: var(--section-space);
+}
+
+.contact__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: end;
+}
+
+.contact__intro {
+  grid-column: 1 / 7;
+}
+
+.contact__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.3vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 1.35rem;
+}
+
+.contact__text {
+  color: var(--color-ink-muted);
+  max-width: 46ch;
+}
+
+.contact__details {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding-left: clamp(0rem, 2vw, 2rem);
+  border-left: 1px solid var(--color-warm-gray);
+}
+
+.contact__primary,
+.contact__social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.contact__label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+}
+
+.contact__email {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  line-height: 1.25;
+  color: var(--color-ink);
+  word-break: break-word;
+  transition: color var(--transition-fast);
+}
+
+.contact__email:hover,
+.contact__email:focus-visible {
+  color: var(--color-wine);
+}
+
+.contact__note {
+  color: var(--color-ink-muted);
+  max-width: 34ch;
+  line-height: 1.6;
+}
+
+.contact__pending {
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.contact__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+  padding: 0.75rem 1.4rem;
+  background-color: var(--color-wine);
+  color: var(--color-ivory);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color var(--transition-fast);
+}
+
+.contact__cta:hover,
+.contact__cta:focus-visible {
+  background-color: var(--color-wine-deep);
+}
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.65rem;
+}
+
+.social-list__link {
+  position: relative;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.social-list__link:hover,
+.social-list__link:focus-visible {
+  color: var(--color-wine);
+  border-bottom-color: var(--color-wine);
+}
+
+/* --------------------------------------------------------------------------
+   11. G. FOOTER — Colofón minimalista
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-ink);
+  color: var(--color-ivory);
+  padding-block: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: 1.2fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem 2rem;
+}
+
+.site-footer__brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  color: var(--color-ivory);
+}
+
+.site-footer__location {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  color: var(--color-warm-gray);
+  margin-top: 0.2rem;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.5rem;
+}
+
+.site-footer__links a {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-beige);
+  transition: color var(--transition-fast);
+}
+
+.site-footer__links a:hover,
+.site-footer__links a:focus-visible {
+  color: var(--color-ivory);
+  text-decoration: underline;
+  text-decoration-color: var(--color-wine);
+  text-underline-offset: 0.3em;
+}
+
+.site-footer__copy {
+  justify-self: end;
+  text-align: right;
+  font-size: 0.74rem;
+  color: var(--color-warm-gray);
+}
+
+/* --------------------------------------------------------------------------
+   12. Animación sutil de aparición (mejora progresiva)
+   -------------------------------------------------------------------------- */
+html.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms var(--ease-editorial), transform 700ms var(--ease-editorial);
+}
+
+html.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   13. Diseño adaptable: Tablet (<= 1024px) y Móvil (<= 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero__content {
+    grid-column: 1 / 6;
+  }
+
+  .hero__media {
+    grid-column: 6 / 13;
+  }
+
+  .presentation__media {
+    grid-column: 1 / 7;
+  }
+
+  .presentation__body {
+    grid-column: 7 / 13;
+  }
+
+  .featured__header > div,
+  .featured__intro {
+    grid-column: 1 / -1;
+  }
+
+  .spread-item--editorial {
+    grid-column: 1 / -1;
+  }
+
+  .about__content {
+    grid-column: 1 / 7;
+  }
+
+  .about__media {
+    grid-column: 7 / 13;
+  }
+
+  .contact__intro {
+    grid-column: 1 / 7;
+  }
+
+  .contact__details {
+    grid-column: 7 / 13;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .site-footer__copy {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 72px;
+  }
+
+  /* Menú móvil editorial */
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    overflow-y: auto;
+    padding: calc(var(--header-height) + 2rem) var(--container-pad) 3rem;
+    background-color: var(--color-ivory);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .site-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .site-nav__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    width: 100%;
+  }
+
+  .site-nav__link {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--color-ink);
+  }
+
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  /* Columnas apiladas en móvil manteniendo jerarquía editorial */
+  .hero__inner,
+  .presentation__grid,
+  .editorial-spread,
+  .spread-item--editorial,
+  .about__inner,
+  .contact__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__content,
+  .hero__media,
+  .presentation__media,
+  .presentation__body,
+  .spread-item--runway,
+  .spread-item--backstage,
+  .spread-item--editorial,
+  .spread-item--editorial .editorial-media,
+  .spread-item--editorial .spread-item__content,
+  .about__content,
+  .about__media,
+  .contact__intro,
+  .contact__details {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .hero__media {
+    order: -1;
+  }
+
+  .presentation__notes {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__details {
+    padding-left: 0;
+    padding-top: 1.75rem;
+    border-left: 0;
+    border-top: 1px solid var(--color-warm-gray);
+  }
+}
+
+/* Respeto a la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  html.js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   14. PÁGINAS INTERIORES — Estructura compartida (Portafolio, Proyectos, Sobre mí, Contacto)
+   ========================================================================== */
+.page-hero {
+  background-color: var(--color-ivory);
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 4.5vw, 4rem);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.page-hero__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2rem 3rem;
+  align-items: end;
+}
+
+.page-hero__main {
+  grid-column: 1 / 8;
+}
+
+.page-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.35rem;
+}
+
+.page-hero__title em {
+  font-style: italic;
+  color: var(--color-wine);
+}
+
+.page-hero__lead {
+  max-width: 52ch;
+  color: var(--color-ink-muted);
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+}
+
+.page-hero__aside {
+  grid-column: 9 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: clamp(0rem, 2vw, 1.75rem);
+  border-left: 1px solid var(--color-warm-gray);
+}
+
+/* Cierre editorial reutilizable */
+.page-closing {
+  background-color: var(--color-ivory);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-top: 1px solid var(--color-hairline);
+}
+
+.page-closing--beige {
+  background-color: var(--color-beige);
+}
+
+.page-closing__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem 3rem;
+}
+
+.page-closing__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.12;
+  max-width: 24ch;
+}
+
+.page-closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   15. PORTAFOLIO — Filtros y galería tipo revista
+   -------------------------------------------------------------------------- */
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2.25rem;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.filter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-block: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  transition: color var(--transition-fast);
+}
+
+.filter-btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-wine);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
+}
+
+.filter-btn__count {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--color-ink-soft);
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible,
+.filter-btn.is-active {
+  color: var(--color-ink);
+}
+
+.filter-btn.is-active {
+  color: var(--color-wine);
+  font-weight: 500;
+}
+
+.filter-btn.is-active .filter-btn__count {
+  color: var(--color-wine);
+}
+
+.filter-btn.is-active::after,
+.filter-btn:hover::after {
+  transform: scaleX(1);
+}
+
+.portfolio-gallery {
+  background-color: var(--color-beige);
+  padding-block: clamp(3.5rem, 6.5vw, 6rem);
+}
+
+.magazine-gallery {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.gallery-item[hidden] {
+  display: none;
+}
+
+.gallery-item--wide {
+  grid-column: span 6;
+}
+
+.gallery-item--offset {
+  grid-column: span 6;
+  margin-top: clamp(1.5rem, 5vw, 4.25rem);
+}
+
+.gallery-item--tall {
+  grid-column: span 5;
+}
+
+.gallery-item--landscape {
+  grid-column: span 7;
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+}
+
+.magazine-gallery.is-filtered .gallery-item {
+  margin-top: 0;
+}
+
+.gallery-item:hover .editorial-media__img {
+  transform: scale(1.02);
+}
+
+.editorial-media__trigger:hover .editorial-media__placeholder,
+.editorial-media__trigger:focus-visible .editorial-media__placeholder {
+  border-color: var(--color-wine);
+}
+
+.editorial-media__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.editorial-media__trigger:focus-visible {
+  outline: 2px solid var(--color-wine);
+  outline-offset: 4px;
+}
+
+.editorial-media__zoom {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  padding: 0.35rem 0.75rem;
+  background-color: rgba(246, 243, 237, 0.94);
+  border: 1px solid var(--color-warm-gray);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.editorial-media__trigger:hover .editorial-media__zoom,
+.editorial-media__trigger:focus-visible .editorial-media__zoom {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: var(--color-wine);
+  color: var(--color-wine);
+}
+
+/* --------------------------------------------------------------------------
+   15b. LIGHTBOX EDITORIAL — Visor ampliado accesible
+   -------------------------------------------------------------------------- */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(32, 29, 28, 0.94);
+}
+
+.lightbox__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 100%);
+  max-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 1.15rem;
+  color: var(--color-ivory);
+}
+
+.lightbox__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(200, 191, 178, 0.25);
+}
+
+.lightbox__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.lightbox__counter {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-beige);
+}
+
+.lightbox__category {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-warm-gray);
+}
+
+.lightbox__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 40px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(200, 191, 178, 0.35);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ivory);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.lightbox__close:hover,
+.lightbox__close:focus-visible {
+  background-color: var(--color-wine);
+  border-color: var(--color-wine);
+}
+
+.lightbox__close-x {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.lightbox__stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.75rem, 2.5vw, 2rem);
+  min-height: 0;
+}
+
+.lightbox__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-height: calc(100dvh - 14rem);
+}
+
+.lightbox__img {
+  max-height: calc(100dvh - 14rem);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox__placeholder {
+  width: min(560px, 100%);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: linear-gradient(155deg, #F6F3ED 0%, #E8E2D8 100%);
+  border: 1px solid var(--color-warm-gray);
+  color: var(--color-ink);
+}
+
+.lightbox__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(200, 191, 178, 0.35);
+  color: var(--color-ivory);
+  font-size: 1.15rem;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.lightbox__nav[hidden] {
+  display: none;
+}
+
+.lightbox__nav:hover,
+.lightbox__nav:focus-visible {
+  background-color: var(--color-wine);
+  border-color: var(--color-wine);
+}
+
+.lightbox__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(200, 191, 178, 0.25);
+}
+
+.lightbox__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 400;
+  color: var(--color-ivory);
+}
+
+.lightbox__caption {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-warm-gray);
+}
+
+/* --------------------------------------------------------------------------
+   16. PROYECTOS — Dossieres editoriales alternados
+   -------------------------------------------------------------------------- */
+.project-dossier {
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.project-dossier--beige {
+  background-color: var(--color-beige);
+}
+
+.project-dossier--ivory {
+  background-color: var(--color-ivory);
+}
+
+.project-dossier__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2.25rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.project-dossier__info {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.project-dossier__media {
+  grid-column: 6 / 13;
+}
+
+.project-dossier__grid--reverse .project-dossier__info {
+  grid-column: 8 / 13;
+  order: 2;
+}
+
+.project-dossier__grid--reverse .project-dossier__media {
+  grid-column: 1 / 8;
+  order: 1;
+}
+
+.project-dossier__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-warm-gray);
+}
+
+.project-dossier__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.project-dossier__desc {
+  color: var(--color-ink-muted);
+}
+
+.project-context {
+  margin: 0.5rem 0 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--color-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.project-context__item {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.project-context__item dt {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+}
+
+.project-context__item dd {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+}
+
+.project-dossier__media--pair {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: end;
+}
+
+/* --------------------------------------------------------------------------
+   17. SOBRE MÍ — Retrato, mirada documental y trayectoria
+   -------------------------------------------------------------------------- */
+.about-hero {
+  background-color: var(--color-ivory);
+  padding-block: clamp(3rem, 6vw, 5.5rem) var(--section-space);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.about-hero__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.about-hero__content {
+  grid-column: 1 / 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.about-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.65rem);
+  font-weight: 400;
+  line-height: 1.03;
+}
+
+.about-hero__title em {
+  font-style: italic;
+  color: var(--color-wine);
+}
+
+.about-hero__role {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.about-hero__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.55vw, 1.5rem);
+  line-height: 1.42;
+  color: var(--color-ink);
+}
+
+.about-hero__text {
+  color: var(--color-ink-muted);
+  max-width: 52ch;
+}
+
+.about-hero__media {
+  grid-column: 8 / 13;
+}
+
+.about-approach {
+  background-color: var(--color-beige);
+  padding-block: var(--section-space);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.about-approach__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.about-approach__media {
+  grid-column: 1 / 7;
+}
+
+.about-approach__body {
+  grid-column: 8 / 13;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-approach__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.about-approach__text {
+  color: var(--color-ink-muted);
+}
+
+.about-pillars {
+  background-color: var(--color-ivory);
+  padding-block: var(--section-space);
+}
+
+.about-pillars__header {
+  max-width: 44rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.about-pillars__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.about-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-warm-gray);
+}
+
+.pillar-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pillar-column__heading {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+.pillar-column__text {
+  color: var(--color-ink-muted);
+}
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.pillar-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  color: var(--color-ink);
+  font-size: 0.94rem;
+}
+
+.pillar-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.65rem;
+  height: 1px;
+  background-color: var(--color-wine);
+}
+
+/* --------------------------------------------------------------------------
+   18. CONTACTO — Formulario editorial y proceso
+   -------------------------------------------------------------------------- */
+.contact-page {
+  background-color: var(--color-ivory);
+  padding-block: clamp(3rem, 6vw, 5.5rem) var(--section-space);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.contact-page__inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.contact-page__intro {
+  grid-column: 1 / 6;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-page__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.55rem, 4.8vw, 4.4rem);
+  font-weight: 400;
+  line-height: 1.03;
+}
+
+.contact-page__title em {
+  font-style: italic;
+  color: var(--color-wine);
+}
+
+.contact-page__lead {
+  color: var(--color-ink-muted);
+  max-width: 44ch;
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-warm-gray);
+}
+
+.contact-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.contact-info-item__value {
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+
+.contact-info-item__pending {
+  font-size: 0.88rem;
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.contact-form-wrap {
+  grid-column: 7 / 13;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+  background-color: var(--color-beige);
+  border: 1px solid var(--color-warm-gray);
+}
+
+.editorial-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.8rem 0.25rem;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-hairline-strong);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  color: var(--color-ink);
+  transition: border-color var(--transition-fast);
+}
+
+.form-select {
+  cursor: pointer;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+  line-height: 1.6;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-ink-soft);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-bottom-color: var(--color-wine);
+  box-shadow: 0 1px 0 0 var(--color-wine);
+}
+
+.form-input:focus-visible,
+.form-select:focus-visible,
+.form-textarea:focus-visible {
+  outline: 2px solid var(--color-wine);
+  outline-offset: 4px;
+}
+
+.form-input[aria-invalid="true"],
+.form-select[aria-invalid="true"],
+.form-textarea[aria-invalid="true"] {
+  border-bottom-color: var(--color-wine-deep);
+}
+
+.form-error {
+  min-height: 1.1em;
+  font-size: 0.8rem;
+  color: var(--color-wine-deep);
+}
+
+.form-actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.form-note {
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
+  line-height: 1.5;
+}
+
+.form-submit {
+  margin-top: 0;
+}
+
+.form-status {
+  padding: 1rem 1.15rem;
+  background-color: var(--color-ivory);
+  border-left: 2px solid var(--color-wine);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  line-height: 1.55;
+}
+
+.work-process {
+  background-color: var(--color-beige);
+  padding-block: var(--section-space);
+}
+
+.work-process__header {
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.work-process__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.process-steps {
+  margin: 0;
+  padding: 2rem 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  border-top: 1px solid var(--color-warm-gray);
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.process-step__num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-wine);
+}
+
+.process-step__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.process-step__text {
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   19. Responsivo adicional para páginas interiores
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .page-hero__main,
+  .page-hero__aside,
+  .project-dossier__info,
+  .project-dossier__media,
+  .project-dossier__grid--reverse .project-dossier__info,
+  .project-dossier__grid--reverse .project-dossier__media,
+  .about-hero__content,
+  .about-hero__media,
+  .about-approach__media,
+  .about-approach__body,
+  .contact-page__intro,
+  .contact-form-wrap {
+    grid-column: 1 / -1;
+    order: 0;
+  }
+
+  .page-hero__aside {
+    padding-left: 0;
+    padding-top: 1.25rem;
+    border-left: 0;
+    border-top: 1px solid var(--color-warm-gray);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+  }
+
+  .process-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .magazine-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item--wide,
+  .gallery-item--offset,
+  .gallery-item--tall,
+  .gallery-item--landscape {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .project-dossier__media--pair {
+    grid-template-columns: 1fr;
+  }
+
+  .project-context__item {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .about-pillars__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox__stage {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .lightbox__media {
+    grid-column: 1 / -1;
+    max-height: calc(100dvh - 17rem);
+  }
+
+  .lightbox__img {
+    max-height: calc(100dvh - 17rem);
+  }
+
+  .lightbox__nav {
+    width: 100%;
+    height: 44px;
+  }
+}
+
+@media (hover: none) {
+  .editorial-media__zoom {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+}
