@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NATASHKA — Historias Visuales. Portafolio fotográfico y plataforma editorial de moda en Santa Cruz de la Sierra, Bolivia.">
+  <meta name="description"
+    content="NATASHKA — Historias Visuales. Portafolio fotográfico y plataforma editorial de moda en Santa Cruz de la Sierra, Bolivia.">
   <title>Natashka Historias Visuales</title>
 
-  <!-- Tipografías editoriales: Bodoni Moda (titulares) y DM Sans (interfaz y textos) -->
+  <!-- Tipografías editoriales: Cormorant Garamond (titulares) y Manrope (interfaz y textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <!-- Enlace de salto para navegación accesible con teclado -->
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -24,18 +29,12 @@
   <header class="site-header" id="inicio-header">
     <div class="site-header__inner container">
       <a class="brand" href="index.html" aria-label="NATASHKA — Historias Visuales, ir al inicio">
-        <span class="brand__name">NATASHKA</span>
-        <span class="brand__tagline">Historias Visuales</span>
+        <img src="images/logo-natashka.svg" alt="NATASHKA — Historias Visuales" class="brand__logo">
       </a>
 
       <!-- Botón menú móvil -->
-      <button
-        type="button"
-        class="menu-toggle"
-        aria-expanded="false"
-        aria-controls="navegacion-principal"
-        aria-label="Abrir menú de navegación"
-      >
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navegacion-principal"
+        aria-label="Abrir menú de navegación">
         <span class="menu-toggle__label">Menú</span>
         <span class="menu-toggle__icon" aria-hidden="true">
           <span></span>
@@ -89,20 +88,9 @@
 
         <div class="hero__media" data-reveal>
           <figure class="editorial-media editorial-media--hero" data-photo-slot="images/hero-fashion.jpg">
-            <!--
-              Para mostrar tu fotografía principal:
-              1. Guarda el archivo en: images/hero-fashion.jpg
-              2. Descomenta la etiqueta <img> siguiente:
-            -->
-            <!-- <img src="images/hero-fashion.jpg" alt="Editorial de moda — NATASHKA Historias Visuales" class="editorial-media__img" loading="eager" decoding="async" fetchpriority="high"> -->
-            <div class="editorial-media__placeholder" aria-hidden="true">
-              <div class="placeholder-frame">
-                <span class="placeholder-frame__plate">LÁMINA 01 · PORTADA</span>
-                <span class="placeholder-frame__title">Fotografía Principal</span>
-                <span class="placeholder-frame__hint">Retrato editorial de moda · Vertical (4:5)</span>
-                <code class="placeholder-frame__path">images/hero-fashion.jpg</code>
-              </div>
-            </div>
+            <img src="images/hero-fashion.jpg"
+              alt="Retrato editorial de moda con sombrero negro tejido, vestido estampado y accesorios dorados"
+              class="editorial-media__img" loading="eager" decoding="async" fetchpriority="high">
             <figcaption class="editorial-media__caption">
               <span>Fig. 01 — Colección &amp; Narrativa Visual</span>
               <span class="editorial-media__caption-accent">SCZ · BO</span>
@@ -126,16 +114,10 @@
 
         <div class="presentation__grid">
           <div class="presentation__media" data-reveal>
-            <figure class="editorial-media editorial-media--presentation" data-photo-slot="images/fashion-details.jpg">
-              <!-- <img src="images/fashion-details.jpg" alt="Detalles de prendas, fitting y preparación previa al desfile" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">LÁMINA 02 · MANIFIESTO</span>
-                  <span class="placeholder-frame__title">Detalles &amp; Fitting</span>
-                  <span class="placeholder-frame__hint">Texturas, prendas o ajuste de vestuario · Horizontal (5:4)</span>
-                  <code class="placeholder-frame__path">images/fashion-details.jpg</code>
-                </div>
-              </div>
+            <figure class="editorial-media editorial-media--portrait" data-photo-slot="images/fashion-details.jpg">
+              <img src="images/fashion-details.jpg"
+                alt="Primer plano de manos ajustando el cierre y tejido marfil de una prenda durante el fitting"
+                class="editorial-media__img editorial-media__img--detail" loading="lazy" decoding="async">
               <figcaption class="editorial-media__caption">
                 <span>Fig. 02 — Silencio antes de salir a escena</span>
                 <span class="editorial-media__caption-accent">Documental</span>
@@ -145,10 +127,14 @@
 
           <div class="presentation__body" data-reveal>
             <p class="presentation__lead">
-              Más allá de la pose final, existe un universo íntimo de gestos, texturas y miradas que construyen cada colección.
+              Más allá de la pose final, existe un universo íntimo de gestos, texturas y miradas que construyen cada
+              colección.
             </p>
             <p class="presentation__text">
-              Entiendo la fotografía como un lenguaje para <span class="accent-underline">documentar</span> la sensibilidad del oficio creativo: el pulso del fitting, las manos del diseñador sobre la tela y la atmósfera irrepetible antes de que se enciendan las luces. Cada encuadre busca preservar la autenticidad de la escena con mirada contemporánea y respeto por el detalle.
+              Entiendo la fotografía como un lenguaje para <span class="accent-underline">documentar</span> la
+              sensibilidad del oficio creativo: el pulso del fitting, las manos del diseñador sobre la tela y la
+              atmósfera irrepetible antes de que se enciendan las luces. Cada encuadre busca preservar la autenticidad
+              de la escena con mirada contemporánea y respeto por el detalle.
             </p>
             <div class="presentation__notes">
               <div class="editorial-note">
@@ -176,7 +162,8 @@
             <h2 class="featured__title" id="destacados-titulo">Una mirada a mi trabajo</h2>
           </div>
           <p class="featured__intro">
-            Tres miradas complementarias sobre la escena de moda: el ritmo de la pasarela, la verdad del backstage y la construcción visual de una historia editorial.
+            Tres miradas complementarias sobre la escena de moda: el ritmo de la pasarela, la verdad del backstage y la
+            construcción visual de una historia editorial.
           </p>
         </header>
 
@@ -184,15 +171,9 @@
           <!-- Categoría 01: Pasarela (Vertical protagonista) -->
           <article class="spread-item spread-item--runway" data-reveal>
             <figure class="editorial-media editorial-media--runway" data-photo-slot="images/runway.jpg">
-              <!-- <img src="images/runway.jpg" alt="Cobertura fotográfica de pasarela de moda" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">LÁMINA 03 · 01</span>
-                  <span class="placeholder-frame__title">Pasarela</span>
-                  <span class="placeholder-frame__hint">Desfile en movimiento · Vertical (3:4)</span>
-                  <code class="placeholder-frame__path">images/runway.jpg</code>
-                </div>
-              </div>
+              <img src="images/runway.jpg"
+                alt="Modelo de cuerpo completo en SCZ Week Primavera-Verano con conjunto estampado azul, lentes oscuros y botas negras"
+                class="editorial-media__img editorial-media__img--top" loading="lazy" decoding="async">
             </figure>
 
             <div class="spread-item__content">
@@ -202,7 +183,8 @@
               </div>
               <h3 class="spread-item__title">Pasarela</h3>
               <p class="spread-item__desc">
-                El movimiento, la caída de cada silueta y la energía del desfile capturados con precisión y pulso editorial.
+                El movimiento, la caída de cada silueta y la energía del desfile capturados con precisión y pulso
+                editorial.
               </p>
               <a class="editorial-link editorial-link--subtle" href="portafolio.html?categoria=pasarela">
                 <span>Explorar portafolio · Pasarela</span>
@@ -213,16 +195,10 @@
 
           <!-- Categoría 02: Backstage (Horizontal documental desplazada) -->
           <article class="spread-item spread-item--backstage" data-reveal>
-            <figure class="editorial-media editorial-media--backstage" data-photo-slot="images/backstage.jpg">
-              <!-- <img src="images/backstage.jpg" alt="Fotografía documental en backstage de moda" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">LÁMINA 04 · 02</span>
-                  <span class="placeholder-frame__title">Backstage</span>
-                  <span class="placeholder-frame__hint">Escena espontánea tras bambalinas · Horizontal (16:10)</span>
-                  <code class="placeholder-frame__path">images/backstage.jpg</code>
-                </div>
-              </div>
+            <figure class="editorial-media editorial-media--portrait" data-photo-slot="images/backstage.jpg">
+              <img src="images/backstage.jpg"
+                alt="Escena documental en blanco y negro en backstage con modelos vestidas de gala conversando antes del desfile"
+                class="editorial-media__img" loading="lazy" decoding="async">
             </figure>
 
             <div class="spread-item__content">
@@ -232,7 +208,8 @@
               </div>
               <h3 class="spread-item__title">Backstage</h3>
               <p class="spread-item__desc">
-                La intimidad del camerino, últimos retoques y momentos espontáneos entre modelos, estilistas y diseñadores.
+                La intimidad del camerino, últimos retoques y momentos espontáneos entre modelos, estilistas y
+                diseñadores.
               </p>
               <a class="editorial-link editorial-link--subtle" href="portafolio.html?categoria=backstage">
                 <span>Explorar portafolio · Backstage</span>
@@ -244,15 +221,9 @@
           <!-- Categoría 03: Editoriales (Vertical asimétrica) -->
           <article class="spread-item spread-item--editorial" data-reveal>
             <figure class="editorial-media editorial-media--editorial" data-photo-slot="images/editorial.jpg">
-              <!-- <img src="images/editorial.jpg" alt="Serie fotográfica editorial de moda" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">LÁMINA 05 · 03</span>
-                  <span class="placeholder-frame__title">Editoriales</span>
-                  <span class="placeholder-frame__hint">Producción conceptual o campaña · Vertical (4:5)</span>
-                  <code class="placeholder-frame__path">images/editorial.jpg</code>
-                </div>
-              </div>
+              <img src="images/editorial.jpg"
+                alt="Retrato editorial de modelo masculino ajustándose lentes ámbar con camisa blanca y blazer beige"
+                class="editorial-media__img" loading="lazy" decoding="async">
             </figure>
 
             <div class="spread-item__content">
@@ -262,7 +233,8 @@
               </div>
               <h3 class="spread-item__title">Editoriales</h3>
               <p class="spread-item__desc">
-                Series visuales concebidas junto a marcas y creativos para construir atmósfera, carácter y narrativa propia.
+                Series visuales concebidas junto a marcas y creativos para construir atmósfera, carácter y narrativa
+                propia.
               </p>
               <a class="editorial-link editorial-link--subtle" href="portafolio.html?categoria=editoriales">
                 <span>Explorar portafolio · Editoriales</span>
@@ -285,10 +257,13 @@
           <p class="about__name">Natalia Guzmán — Fotógrafa &amp; Creativa</p>
 
           <p class="about__text">
-            Desde Santa Cruz de la Sierra, desarrollo proyectos fotográficos que conectan la moda con la sensibilidad documental. Mi trabajo nace de observar con atención lo que ocurre frente y alrededor del lente: el carácter de quien viste una pieza y la intención de quien la diseña.
+            Desde Santa Cruz de la Sierra, desarrollo proyectos fotográficos que conectan la moda con la sensibilidad
+            documental. Mi trabajo nace de observar con atención lo que ocurre frente y alrededor del lente: el carácter
+            de quien viste una pieza y la intención de quien la diseña.
           </p>
           <p class="about__text">
-            Colaboro con diseñadores, modelos, marcas emergentes y producciones de eventos buscando siempre imágenes honestas, atemporales y con identidad.
+            Colaboro con diseñadores, modelos, marcas emergentes y producciones de eventos buscando siempre imágenes
+            honestas, atemporales y con identidad.
           </p>
 
           <div class="about__actions">
@@ -301,15 +276,9 @@
 
         <div class="about__media" data-reveal>
           <figure class="editorial-media editorial-media--about" data-photo-slot="images/about-me.jpg">
-            <!-- <img src="images/about-me.jpg" alt="Retrato de Natalia Guzmán, fotógrafa de NATASHKA Historias Visuales" class="editorial-media__img" loading="lazy" decoding="async"> -->
-            <div class="editorial-media__placeholder" aria-hidden="true">
-              <div class="placeholder-frame">
-                <span class="placeholder-frame__plate">LÁMINA 06 · RETRATO</span>
-                <span class="placeholder-frame__title">Natalia Guzmán</span>
-                <span class="placeholder-frame__hint">Retrato personal con cámara o en sesión · Vertical (4:5)</span>
-                <code class="placeholder-frame__path">images/about-me.jpg</code>
-              </div>
-            </div>
+            <img src="images/about-me.jpg"
+              alt="Retrato de cuerpo completo de Natalia Guzmán, fotógrafa de NATASHKA Historias Visuales, frente a cortina negra y rojo vino"
+              class="editorial-media__img editorial-media__img--top" loading="lazy" decoding="async">
             <figcaption class="editorial-media__caption">
               <span>Natalia Guzmán · Dirección y fotografía</span>
               <span class="editorial-media__caption-accent">NATASHKA</span>
@@ -328,7 +297,9 @@
           <span class="section-eyebrow section-eyebrow--wine">Colaboraciones &amp; Reservas</span>
           <h2 class="contact__title" id="contacto-titulo">Hagamos algo juntos</h2>
           <p class="contact__text">
-            Si eres diseñador, modelo, marca de moda u organizador de eventos en Santa Cruz de la Sierra y buscas construir una narrativa visual con carácter propio, conversemos sobre tu próximo proyecto, cobertura o editorial.
+            Si eres diseñador, modelo, marca de moda u organizador de eventos en Santa Cruz de la Sierra y buscas
+            construir una narrativa visual con carácter propio, conversemos sobre tu próximo proyecto, cobertura o
+            editorial.
           </p>
         </div>
 
@@ -383,4 +354,5 @@
     </div>
   </footer>
 </body>
+
 </html>

@@ -2,7 +2,7 @@
 
 Portafolio fotográfico y plataforma editorial de moda con base en Santa Cruz de la Sierra, Bolivia.
 
-El proyecto presenta una estética editorial contemporánea y sofisticada inspirada en revistas independientes de moda, combinando fotografía protagonista, diseño asimétrico, espacios negativos generosos y una paleta cromática cálida en marfil, beige, gris cálido, rojo vino y negro cálido.
+El proyecto presenta una estética editorial contemporánea, minimalista y sofisticada sobre fondo negro profundo (`#101010`), inspirada en revistas de moda y portafolios de fotografía profesional, con blanco cálido (`#F5F3EF`), acentos en rojo vino (`#722F3E`) y detalles en gris medio (`#777777`).
 
 ## Objetivo del sitio web
 
@@ -28,7 +28,7 @@ natashka-historias-visuales/
 - **HTML5:** estructura semántica accesible en cinco páginas independientes.
 - **CSS3:** variables de identidad, CSS Grid asimétrico, Flexbox, `aspect-ratio`, diseño adaptable (escritorio, tablet y móvil) y soporte para `prefers-reduced-motion`.
 - **JavaScript (Vanilla ES6+):** menú móvil accesible, filtros dinámicos por categoría, visor Lightbox con navegación por teclado, validación del formulario de contacto y carga progresiva.
-- **Tipografías:** *Bodoni Moda* (titulares editoriales) y *DM Sans* (navegación y textos) cargadas mediante Google Fonts.
+- **Tipografías:** *Cormorant Garamond* (titulares editoriales) y *Manrope* (navegación, etiquetas y textos) cargadas mediante Google Fonts.
 
 ## Cómo visualizarlo localmente
 
@@ -44,6 +44,6 @@ Todas las rutas de estilos, scripts, páginas e imágenes son relativas (sin bar
 
 ## Pendientes de contenido propio
 
-- Incorporar las fotografías originales dentro de `images/` y descomentar las etiquetas `<img>` en los archivos HTML.
+- Incorporar las fotografías adicionales pendientes y el logotipo (`images/logo-natashka.svg` o `.png`) dentro de `images/` y descomentar las etiquetas `<img>` en los archivos HTML.
 - Agregar el correo oficial y enlaces de redes sociales en `index.html` y `contacto.html`.
 - Integrar el formulario de `contacto.html` con un servicio externo de envío (como Formspree, Web3Forms, EmailJS o un backend propio).

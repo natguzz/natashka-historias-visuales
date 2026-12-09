@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio fotográfico de NATASHKA — Historias Visuales: Pasarela, Backstage y Editoriales de moda.">
+  <meta name="description"
+    content="Portafolio fotográfico de NATASHKA — Historias Visuales: Pasarela, Backstage y Editoriales de moda.">
   <title>Portafolio — Natashka Historias Visuales</title>
 
-  <!-- Tipografías editoriales: Bodoni Moda (titulares) y DM Sans (interfaz y textos) -->
+  <!-- Tipografías editoriales: Cormorant Garamond (titulares) y Manrope (interfaz y textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
@@ -21,17 +26,11 @@
   <header class="site-header" id="inicio-header">
     <div class="site-header__inner container">
       <a class="brand" href="index.html" aria-label="NATASHKA — Historias Visuales, ir al inicio">
-        <span class="brand__name">NATASHKA</span>
-        <span class="brand__tagline">Historias Visuales</span>
+        <img src="images/logo-natashka.svg" alt="NATASHKA — Historias Visuales" class="brand__logo">
       </a>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        aria-expanded="false"
-        aria-controls="navegacion-principal"
-        aria-label="Abrir menú de navegación"
-      >
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navegacion-principal"
+        aria-label="Abrir menú de navegación">
         <span class="menu-toggle__label">Menú</span>
         <span class="menu-toggle__icon" aria-hidden="true">
           <span></span>
@@ -61,7 +60,8 @@
             Portafolio <em>editorial</em>
           </h1>
           <p class="page-hero__lead">
-            Una curaduría visual organizada en tres capítulos: la fuerza del movimiento en pasarela, la intimidad documental del backstage y la narrativa de cada serie editorial.
+            Una curaduría visual organizada en tres capítulos: la fuerza del movimiento en pasarela, la intimidad
+            documental del backstage y la narrativa de cada serie editorial.
           </p>
         </div>
 
@@ -102,21 +102,21 @@
         <div class="magazine-gallery" id="portfolio-grid">
           <!-- PASARELA 01 -->
           <article class="gallery-item gallery-item--wide" data-category="pasarela" data-reveal>
-            <figure class="editorial-media editorial-media--runway" data-photo-slot="images/runway.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 01: Pasarela — Silueta en Movimiento">
-                <!-- <img src="images/runway.jpg" alt="Fotografía de pasarela — silueta principal en movimiento" class="editorial-media__img" loading="lazy" decoding="async"> -->
-                <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">PASARELA · 01</span>
-                    <span class="placeholder-frame__title">Silueta en Movimiento</span>
-                    <span class="placeholder-frame__hint">Toma principal de desfile · Vertical (3:4)</span>
-                    <code class="placeholder-frame__path">images/runway.jpg</code>
-                  </div>
-                </div>
+            <figure class="editorial-media editorial-media--runway" data-photo-slot="images/runway.jpg"
+              data-lightbox-title="Silueta en Movimiento">
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 01: Pasarela — Silueta en Movimiento">
+                <img src="images/runway.jpg"
+                  alt="Modelo de cuerpo completo en SCZ Week Primavera-Verano con conjunto estampado azul, lentes oscuros y botas negras"
+                  class="editorial-media__img editorial-media__img--top" loading="eager" decoding="async">
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>01 — Pasarela · Entrada de colección</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">Silueta en Movimiento</span>
+                  <span class="gallery-caption__desc">Entrada de colección con presencia frontal y silueta
+                    contemporánea.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Pasarela</span>
               </figcaption>
             </figure>
@@ -125,20 +125,17 @@
           <!-- PASARELA 02 -->
           <article class="gallery-item gallery-item--offset" data-category="pasarela" data-reveal>
             <figure class="editorial-media editorial-media--presentation" data-photo-slot="images/pasarela-02.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 02: Pasarela — Luz y Textura en Vivo">
-                <!-- <img src="images/pasarela-02.jpg" alt="Detalle de textura y luz frontal sobre la pasarela" class="editorial-media__img" loading="lazy" decoding="async"> -->
-                <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">PASARELA · 02</span>
-                    <span class="placeholder-frame__title">Luz &amp; Textura en Vivo</span>
-                    <span class="placeholder-frame__hint">Plano medio o detalle de desfile · Horizontal (5:4)</span>
-                    <code class="placeholder-frame__path">images/pasarela-02.jpg</code>
-                  </div>
-                </div>
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 02: Pasarela — Luz y Textura en Vivo">
+                <img src="images/pasarela-02.jpg" alt="Detalle de textura y luz frontal sobre la pasarela"
+                  class="editorial-media__img" loading="lazy" decoding="async">
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>02 — Pasarela · Caída y textura textil</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">Luz &amp; Textura en Vivo</span>
+                  <span class="gallery-caption__desc">Caída de la prenda y contraste escénico sobre la pista.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Pasarela</span>
               </figcaption>
             </figure>
@@ -147,20 +144,19 @@
           <!-- PASARELA 03 -->
           <article class="gallery-item gallery-item--tall" data-category="pasarela" data-reveal>
             <figure class="editorial-media editorial-media--editorial" data-photo-slot="images/pasarela-03.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 03: Pasarela — Cierre de Colección">
-                <!-- <img src="images/pasarela-03.jpg" alt="Cierre de pasarela y salida final de diseñador" class="editorial-media__img" loading="lazy" decoding="async"> -->
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 03: Pasarela — Cierre de Colección">
+                <img src="images/pasarela-03.jpg" alt="Cierre de pasarela y salida final de diseñador"
+                  class="editorial-media__img" loading="lazy" decoding="async">
                 <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">PASARELA · 03</span>
-                    <span class="placeholder-frame__title">Cierre de Colección</span>
-                    <span class="placeholder-frame__hint">Salida final o secuencia completa · Vertical (4:5)</span>
-                    <code class="placeholder-frame__path">images/pasarela-03.jpg</code>
-                  </div>
                 </div>
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>03 — Pasarela · Cierre y aplauso final</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">Cierre de Colección</span>
+                  <span class="gallery-caption__desc">Secuencia final de pasarela y saludo de cierre.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Pasarela</span>
               </figcaption>
             </figure>
@@ -168,21 +164,21 @@
 
           <!-- BACKSTAGE 01 -->
           <article class="gallery-item gallery-item--landscape" data-category="backstage" data-reveal>
-            <figure class="editorial-media editorial-media--backstage" data-photo-slot="images/backstage.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 04: Backstage — Instantes en Camerino">
-                <!-- <img src="images/backstage.jpg" alt="Escena documental en backstage antes del desfile" class="editorial-media__img" loading="lazy" decoding="async"> -->
-                <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">BACKSTAGE · 04</span>
-                    <span class="placeholder-frame__title">Instantes en Camerino</span>
-                    <span class="placeholder-frame__hint">Escena espontánea tras bambalinas · Horizontal (16:10)</span>
-                    <code class="placeholder-frame__path">images/backstage.jpg</code>
-                  </div>
-                </div>
+            <figure class="editorial-media editorial-media--portrait" data-photo-slot="images/backstage.jpg"
+              data-lightbox-title="Instantes en Camerino">
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 04: Backstage — Instantes en Camerino">
+                <img src="images/backstage.jpg"
+                  alt="Escena documental en blanco y negro en backstage con modelos vestidas de gala conversando antes del desfile"
+                  class="editorial-media__img" loading="lazy" decoding="async">
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>04 — Backstage · Preparación previa</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">Instantes en Camerino</span>
+                  <span class="gallery-caption__desc">Registro documental en blanco y negro antes de salir a
+                    escena.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Backstage</span>
               </figcaption>
             </figure>
@@ -191,20 +187,20 @@
           <!-- BACKSTAGE 02 -->
           <article class="gallery-item gallery-item--tall" data-category="backstage" data-reveal>
             <figure class="editorial-media editorial-media--about" data-photo-slot="images/backstage-02.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 05: Backstage — Fitting y Últimos Ajustes">
-                <!-- <img src="images/backstage-02.jpg" alt="Fitting y últimos ajustes de vestuario en backstage" class="editorial-media__img" loading="lazy" decoding="async"> -->
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 05: Backstage — Fitting y Últimos Ajustes">
+                <img src="images/backstage-02.jpg" alt="Fitting y últimos ajustes de vestuario en backstage"
+                  class="editorial-media__img" loading="lazy" decoding="async">
                 <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">BACKSTAGE · 05</span>
-                    <span class="placeholder-frame__title">Fitting &amp; Últimos Ajustes</span>
-                    <span class="placeholder-frame__hint">Manos del diseñador o estilismo · Vertical (4:5)</span>
-                    <code class="placeholder-frame__path">images/backstage-02.jpg</code>
-                  </div>
+
                 </div>
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>05 — Backstage · Ajuste previo al turno</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">Fitting &amp; Últimos Ajustes</span>
+                  <span class="gallery-caption__desc">Preparación de vestuario y estilismo previo al turno.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Backstage</span>
               </figcaption>
             </figure>
@@ -213,20 +209,21 @@
           <!-- BACKSTAGE 03 -->
           <article class="gallery-item gallery-item--landscape" data-category="backstage" data-reveal>
             <figure class="editorial-media editorial-media--presentation" data-photo-slot="images/backstage-03.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 06: Backstage — La Espera en Línea">
-                <!-- <img src="images/backstage-03.jpg" alt="Espera y concentración en fila antes de salir a pasarela" class="editorial-media__img" loading="lazy" decoding="async"> -->
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 06: Backstage — La Espera en Línea">
+                <img src="images/backstage-03.jpg" alt="Espera y concentración en fila antes de salir a pasarela"
+                  class="editorial-media__img" loading="lazy" decoding="async">
                 <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">BACKSTAGE · 06</span>
-                    <span class="placeholder-frame__title">La Espera en Línea</span>
-                    <span class="placeholder-frame__hint">Modelos aguardando entrada · Horizontal (5:4)</span>
-                    <code class="placeholder-frame__path">images/backstage-03.jpg</code>
-                  </div>
+
                 </div>
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>06 — Backstage · Silencio en bambalinas</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">La Espera en Línea</span>
+                  <span class="gallery-caption__desc">Concentración y silencio en bambalinas antes de abrir
+                    cortina.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Backstage</span>
               </figcaption>
             </figure>
@@ -234,21 +231,20 @@
 
           <!-- EDITORIALES 01 -->
           <article class="gallery-item gallery-item--tall" data-category="editoriales" data-reveal>
-            <figure class="editorial-media editorial-media--editorial" data-photo-slot="images/editorial.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 07: Editoriales — Narrativa de Colección">
-                <!-- <img src="images/editorial.jpg" alt="Serie editorial de moda con dirección visual" class="editorial-media__img" loading="lazy" decoding="async"> -->
-                <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">EDITORIALES · 07</span>
-                    <span class="placeholder-frame__title">Narrativa de Colección</span>
-                    <span class="placeholder-frame__hint">Retrato editorial conceptual · Vertical (4:5)</span>
-                    <code class="placeholder-frame__path">images/editorial.jpg</code>
-                  </div>
-                </div>
+            <figure class="editorial-media editorial-media--editorial" data-photo-slot="images/editorial.jpg"
+              data-lightbox-title="Narrativa de Colección">
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 07: Editoriales — Narrativa de Colección">
+                <img src="images/editorial.jpg"
+                  alt="Retrato editorial de modelo masculino ajustándose lentes ámbar con camisa blanca y blazer beige"
+                  class="editorial-media__img" loading="lazy" decoding="async">
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>07 — Editoriales · Luz natural y carácter</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">Narrativa de Colección</span>
+                  <span class="gallery-caption__desc">Retrato editorial centrado en el gesto y el estilismo.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Editoriales</span>
               </figcaption>
             </figure>
@@ -257,20 +253,20 @@
           <!-- EDITORIALES 02 -->
           <article class="gallery-item gallery-item--landscape" data-category="editoriales" data-reveal>
             <figure class="editorial-media editorial-media--backstage" data-photo-slot="images/editorial-02.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 08: Editoriales — Locación y Atmósfera">
-                <!-- <img src="images/editorial-02.jpg" alt="Editorial en locación exterior con enfoque contemporáneo" class="editorial-media__img" loading="lazy" decoding="async"> -->
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 08: Editoriales — Locación y Atmósfera">
+                <img src="images/editorial-02.jpg" alt="Editorial en locación exterior con enfoque contemporáneo"
+                  class="editorial-media__img" loading="lazy" decoding="async">
                 <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">EDITORIALES · 08</span>
-                    <span class="placeholder-frame__title">Locación &amp; Atmósfera</span>
-                    <span class="placeholder-frame__hint">Plano abierto editorial en locación · Horizontal (16:10)</span>
-                    <code class="placeholder-frame__path">images/editorial-02.jpg</code>
-                  </div>
+
                 </div>
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>08 — Editoriales · Diálogo con el espacio</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">Locación &amp; Atmósfera</span>
+                  <span class="gallery-caption__desc">Diálogo visual entre arquitectura, luz natural y vestuario.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Editoriales</span>
               </figcaption>
             </figure>
@@ -278,21 +274,20 @@
 
           <!-- EDITORIALES 03 -->
           <article class="gallery-item gallery-item--wide" data-category="editoriales" data-reveal>
-            <figure class="editorial-media editorial-media--runway" data-photo-slot="images/fashion-details.jpg">
-              <button type="button" class="editorial-media__trigger" aria-label="Ampliar lámina 09: Editoriales — Detalles de Prenda">
-                <!-- <img src="images/fashion-details.jpg" alt="Primer plano de prenda y accesorios en sesión editorial" class="editorial-media__img" loading="lazy" decoding="async"> -->
-                <div class="editorial-media__placeholder" aria-hidden="true">
-                  <div class="placeholder-frame">
-                    <span class="placeholder-frame__plate">EDITORIALES · 09</span>
-                    <span class="placeholder-frame__title">Detalles de Prenda</span>
-                    <span class="placeholder-frame__hint">Texturas, costuras y accesorios · Vertical (3:4)</span>
-                    <code class="placeholder-frame__path">images/fashion-details.jpg</code>
-                  </div>
-                </div>
+            <figure class="editorial-media editorial-media--portrait" data-photo-slot="images/fashion-details.jpg"
+              data-lightbox-title="Detalles de Prenda">
+              <button type="button" class="editorial-media__trigger"
+                aria-label="Ampliar lámina 09: Editoriales — Detalles de Prenda">
+                <img src="images/fashion-details.jpg"
+                  alt="Primer plano de manos ajustando el cierre y tejido marfil de una prenda durante el fitting"
+                  class="editorial-media__img editorial-media__img--detail" loading="lazy" decoding="async">
                 <span class="editorial-media__zoom" aria-hidden="true">Ampliar</span>
               </button>
-              <figcaption class="editorial-media__caption">
-                <span>09 — Editoriales · Estudio de textura</span>
+              <figcaption class="gallery-caption">
+                <div class="gallery-caption__main">
+                  <span class="gallery-caption__title">Detalles de Prenda</span>
+                  <span class="gallery-caption__desc">Estudio íntimo de costura, ajuste y textura textil.</span>
+                </div>
                 <span class="editorial-media__caption-accent">Editoriales</span>
               </figcaption>
             </figure>
@@ -325,14 +320,7 @@
   </main>
 
   <!-- Visor Lightbox editorial para ampliar fotografías del portafolio -->
-  <div
-    class="lightbox"
-    id="lightbox"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="lightbox-title"
-    hidden
-  >
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox__backdrop" data-lightbox-close></div>
     <div class="lightbox__dialog" role="document">
       <header class="lightbox__header">
@@ -340,35 +328,22 @@
           <span class="lightbox__counter" id="lightbox-counter">01 / 09</span>
           <span class="lightbox__category" id="lightbox-category">Pasarela</span>
         </div>
-        <button
-          type="button"
-          class="lightbox__close"
-          id="lightbox-close"
-          aria-label="Cerrar visor"
-        >
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Cerrar visor">
           <span>Cerrar</span>
           <span class="lightbox__close-x" aria-hidden="true">&times;</span>
         </button>
       </header>
 
       <div class="lightbox__stage">
-        <button
-          type="button"
-          class="lightbox__nav lightbox__nav--prev"
-          id="lightbox-prev"
-          aria-label="Fotografía anterior"
-        >
+        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightbox-prev"
+          aria-label="Fotografía anterior">
           <span aria-hidden="true">&larr;</span>
         </button>
 
         <div class="lightbox__media" id="lightbox-media"></div>
 
-        <button
-          type="button"
-          class="lightbox__nav lightbox__nav--next"
-          id="lightbox-next"
-          aria-label="Fotografía siguiente"
-        >
+        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightbox-next"
+          aria-label="Fotografía siguiente">
           <span aria-hidden="true">&rarr;</span>
         </button>
       </div>
@@ -404,4 +379,5 @@
     </div>
   </footer>
 </body>
+
 </html>

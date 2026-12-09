@@ -300,12 +300,14 @@
       const figure = item.querySelector('[data-photo-slot]');
       const img = item.querySelector('.editorial-media__img');
       const placeholderFrame = item.querySelector('.placeholder-frame');
+      const richTitle = item.querySelector('.gallery-caption__title');
+      const richDesc = item.querySelector('.gallery-caption__desc');
       const captionSpan = item.querySelector('.editorial-media__caption span');
       const categoryKey = item.dataset.category || '';
 
       mediaContainer.replaceChildren();
 
-      if (figure && figure.classList.contains('has-loaded-image') && img && img.naturalWidth > 0) {
+      if (img && (img.naturalWidth > 0 || !placeholderFrame)) {
         const enlargedImg = document.createElement('img');
         enlargedImg.className = 'lightbox__img';
         enlargedImg.src = img.currentSrc || img.src;
@@ -318,9 +320,12 @@
         mediaContainer.appendChild(box);
       }
 
-      const itemTitle = placeholderFrame
-        ? placeholderFrame.querySelector('.placeholder-frame__title')?.textContent
-        : '';
+      const itemTitle =
+        (richTitle && richTitle.textContent) ||
+        (figure && figure.dataset.lightboxTitle) ||
+        (placeholderFrame
+          ? placeholderFrame.querySelector('.placeholder-frame__title')?.textContent
+          : '');
 
       if (counterEl) {
         counterEl.textContent = `${formatIndex(currentIndex + 1)} / ${formatIndex(activeItems.length)}`;
@@ -332,7 +337,9 @@
         titleEl.textContent = itemTitle || (img ? img.alt : 'Fotografía de portafolio');
       }
       if (captionEl) {
-        captionEl.textContent = captionSpan ? captionSpan.textContent : '';
+        captionEl.textContent =
+          (richDesc && richDesc.textContent) ||
+          (captionSpan ? captionSpan.textContent : '');
       }
 
       const showNav = activeItems.length > 1;

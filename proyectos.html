@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Proyectos, coberturas de eventos, sesiones editoriales y colaboraciones de NATASHKA — Historias Visuales.">
+  <meta name="description"
+    content="Proyectos, coberturas de eventos, sesiones editoriales y colaboraciones de NATASHKA — Historias Visuales.">
   <title>Proyectos — Natashka Historias Visuales</title>
 
-  <!-- Tipografías editoriales: Bodoni Moda (titulares) y DM Sans (interfaz y textos) -->
+  <!-- Tipografías editoriales: Cormorant Garamond (titulares) y Manrope (interfaz y textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
@@ -21,17 +26,11 @@
   <header class="site-header" id="inicio-header">
     <div class="site-header__inner container">
       <a class="brand" href="index.html" aria-label="NATASHKA — Historias Visuales, ir al inicio">
-        <span class="brand__name">NATASHKA</span>
-        <span class="brand__tagline">Historias Visuales</span>
+        <img src="images/logo-natashka.svg" alt="NATASHKA — Historias Visuales" class="brand__logo">
       </a>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        aria-expanded="false"
-        aria-controls="navegacion-principal"
-        aria-label="Abrir menú de navegación"
-      >
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navegacion-principal"
+        aria-label="Abrir menú de navegación">
         <span class="menu-toggle__label">Menú</span>
         <span class="menu-toggle__icon" aria-hidden="true">
           <span></span>
@@ -61,7 +60,8 @@
             Proyectos <em>visuales</em>
           </h1>
           <p class="page-hero__lead">
-            Cada evento, fitting o sesión fotográfica tiene su propio ritmo. Aquí se reúnen series completas pensadas como crónicas editoriales junto a diseñadores, marcas y modelos.
+            Cada evento, fitting o sesión fotográfica tiene su propio ritmo. Aquí se reúnen series completas pensadas
+            como crónicas editoriales junto a diseñadores, marcas y modelos.
           </p>
         </div>
 
@@ -78,8 +78,8 @@
       </div>
     </section>
 
-    <!-- Proyecto 01 (Fondo Beige) -->
-    <article class="project-dossier project-dossier--beige" aria-labelledby="proyecto-01-titulo">
+    <!-- Proyecto 01 (Superficie elevada) -->
+    <article class="project-dossier project-dossier--elevated" aria-labelledby="proyecto-01-titulo">
       <div class="container">
         <div class="project-dossier__grid" data-reveal>
           <div class="project-dossier__info">
@@ -91,9 +91,16 @@
               Crónica de Pasarela &amp; Tras Bambalinas
             </h2>
             <p class="project-dossier__desc">
-              Cobertura integral orientada a documentar tanto la fuerza estética de las salidas en pasarela como la atmósfera previa en camerinos: pruebas de último minuto, miradas cómplices y la tensión creativa antes de abrir cortina.
+              Cobertura integral orientada a documentar tanto la fuerza estética de las salidas en pasarela como la
+              atmósfera previa en camerinos: pruebas de último minuto, miradas cómplices y la tensión creativa antes de
+              abrir cortina.
             </p>
             <dl class="project-context">
+              <div class="project-context__item">
+                <dt>Fecha</dt>
+                <!-- Sustituye por el mes y año real del evento -->
+                <dd>Temporada Primavera-Verano</dd>
+              </div>
               <div class="project-context__item">
                 <dt>Contexto</dt>
                 <dd>Desfile y producción de moda en Santa Cruz de la Sierra</dd>
@@ -110,32 +117,20 @@
           </div>
 
           <div class="project-dossier__media project-dossier__media--pair">
-            <figure class="editorial-media editorial-media--backstage" data-photo-slot="images/proyecto-01-a.jpg">
-              <!-- <img src="images/proyecto-01-a.jpg" alt="Cobertura panorámica de desfile y backstage" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">PROYECTO 01 · A</span>
-                  <span class="placeholder-frame__title">Escena General de Evento</span>
-                  <span class="placeholder-frame__hint">Cobertura amplia de pasarela o camerino · Horizontal (16:10)</span>
-                  <code class="placeholder-frame__path">images/proyecto-01-a.jpg</code>
-                </div>
-              </div>
+            <figure class="editorial-media editorial-media--portrait" data-photo-slot="images/backstage.jpg">
+              <img src="images/backstage.jpg"
+                alt="Escena documental en blanco y negro en backstage con modelos vestidas de gala conversando antes del desfile"
+                class="editorial-media__img" loading="eager" decoding="async">
               <figcaption class="editorial-media__caption">
                 <span>Lámina A — Ritmo previo al desfile</span>
-                <span class="editorial-media__caption-accent">Evento</span>
+                <span class="editorial-media__caption-accent">Backstage</span>
               </figcaption>
             </figure>
 
-            <figure class="editorial-media editorial-media--about" data-photo-slot="images/proyecto-01-b.jpg">
-              <!-- <img src="images/proyecto-01-b.jpg" alt="Retrato vertical en pasarela o backstage durante evento" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">PROYECTO 01 · B</span>
-                  <span class="placeholder-frame__title">Detalle o Salida en Vivo</span>
-                  <span class="placeholder-frame__hint">Silueta vertical o gesto en backstage · Vertical (4:5)</span>
-                  <code class="placeholder-frame__path">images/proyecto-01-b.jpg</code>
-                </div>
-              </div>
+            <figure class="editorial-media editorial-media--runway" data-photo-slot="images/runway.jpg">
+              <img src="images/runway.jpg"
+                alt="Modelo de cuerpo completo en SCZ Week Primavera-Verano con conjunto estampado azul, lentes oscuros y botas negras"
+                class="editorial-media__img editorial-media__img--top" loading="lazy" decoding="async">
               <figcaption class="editorial-media__caption">
                 <span>Lámina B — Presencia sobre la pista</span>
                 <span class="editorial-media__caption-accent">Pasarela</span>
@@ -146,8 +141,8 @@
       </div>
     </article>
 
-    <!-- Proyecto 02 (Fondo Marfil) -->
-    <article class="project-dossier project-dossier--ivory" aria-labelledby="proyecto-02-titulo">
+    <!-- Proyecto 02 (Negro profundo) -->
+    <article class="project-dossier project-dossier--dark" aria-labelledby="proyecto-02-titulo">
       <div class="container">
         <div class="project-dossier__grid project-dossier__grid--reverse" data-reveal>
           <div class="project-dossier__info">
@@ -159,9 +154,15 @@
               Serie de Colección Cápsula en Locación
             </h2>
             <p class="project-dossier__desc">
-              Producción fotográfica concebida junto a una casa de diseño para traducir el concepto de su colección en imágenes con identidad propia, equilibrando arquitectura, luz natural y movimiento de las prendas.
+              Producción fotográfica concebida junto a una casa de diseño para traducir el concepto de su colección en
+              imágenes con identidad propia, equilibrando arquitectura, luz natural y movimiento de las prendas.
             </p>
             <dl class="project-context">
+              <div class="project-context__item">
+                <dt>Fecha</dt>
+                <!-- Sustituye por la fecha real de la sesión -->
+                <dd>Fecha por confirmar</dd>
+              </div>
               <div class="project-context__item">
                 <dt>Contexto</dt>
                 <dd>Campaña y archivo visual de lanzamiento de colección</dd>
@@ -178,16 +179,10 @@
           </div>
 
           <div class="project-dossier__media project-dossier__media--pair">
-            <figure class="editorial-media editorial-media--editorial" data-photo-slot="images/proyecto-02-a.jpg">
-              <!-- <img src="images/proyecto-02-a.jpg" alt="Retrato editorial de colección cápsula" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">PROYECTO 02 · A</span>
-                  <span class="placeholder-frame__title">Imagen Principal de Campaña</span>
-                  <span class="placeholder-frame__hint">Look protagonista en locación · Vertical (4:5)</span>
-                  <code class="placeholder-frame__path">images/proyecto-02-a.jpg</code>
-                </div>
-              </div>
+            <figure class="editorial-media editorial-media--editorial" data-photo-slot="images/editorial.jpg">
+              <img src="images/editorial.jpg"
+                alt="Retrato editorial de modelo masculino ajustándose lentes ámbar con camisa blanca y blazer beige"
+                class="editorial-media__img" loading="lazy" decoding="async">
               <figcaption class="editorial-media__caption">
                 <span>Lámina A — Silueta y luz natural</span>
                 <span class="editorial-media__caption-accent">Editorial</span>
@@ -195,15 +190,9 @@
             </figure>
 
             <figure class="editorial-media editorial-media--presentation" data-photo-slot="images/proyecto-02-b.jpg">
-              <!-- <img src="images/proyecto-02-b.jpg" alt="Detalle textil y accesorios de colección" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">PROYECTO 02 · B</span>
-                  <span class="placeholder-frame__title">Acercamiento Textil</span>
-                  <span class="placeholder-frame__hint">Prenda, textura o accesorio · Horizontal (5:4)</span>
-                  <code class="placeholder-frame__path">images/proyecto-02-b.jpg</code>
-                </div>
-              </div>
+              <img src="images/proyecto-02-b.jpg" alt="Detalle textil y accesorios de colección"
+                class="editorial-media__img" loading="lazy" decoding="async">
+
               <figcaption class="editorial-media__caption">
                 <span>Lámina B — Textura y confección</span>
                 <span class="editorial-media__caption-accent">Detalle</span>
@@ -214,8 +203,8 @@
       </div>
     </article>
 
-    <!-- Proyecto 03 (Fondo Beige) -->
-    <article class="project-dossier project-dossier--beige" aria-labelledby="proyecto-03-titulo">
+    <!-- Proyecto 03 (Superficie elevada) -->
+    <article class="project-dossier project-dossier--elevated" aria-labelledby="proyecto-03-titulo">
       <div class="container">
         <div class="project-dossier__grid" data-reveal>
           <div class="project-dossier__info">
@@ -227,9 +216,15 @@
               Diario de Atelier &amp; Fitting
             </h2>
             <p class="project-dossier__desc">
-              Registro cercano del trabajo silencioso dentro del taller: alfileres, trazos de patronaje, ajustes sobre el cuerpo y conversaciones entre diseñador y modelo antes de que las piezas salgan a la luz pública.
+              Registro cercano del trabajo silencioso dentro del taller: alfileres, trazos de patronaje, ajustes sobre
+              el cuerpo y conversaciones entre diseñador y modelo antes de que las piezas salgan a la luz pública.
             </p>
             <dl class="project-context">
+              <div class="project-context__item">
+                <dt>Fecha</dt>
+                <!-- Sustituye por la fecha real del registro -->
+                <dd>Fecha por confirmar</dd>
+              </div>
               <div class="project-context__item">
                 <dt>Contexto</dt>
                 <dd>Sesión documental en atelier durante pruebas de vestuario</dd>
@@ -246,16 +241,10 @@
           </div>
 
           <div class="project-dossier__media project-dossier__media--pair">
-            <figure class="editorial-media editorial-media--presentation" data-photo-slot="images/proyecto-03-a.jpg">
-              <!-- <img src="images/proyecto-03-a.jpg" alt="Proceso de fitting en taller de diseño" class="editorial-media__img" loading="lazy" decoding="async"> -->
-              <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">PROYECTO 03 · A</span>
-                  <span class="placeholder-frame__title">Pruebas en el Atelier</span>
-                  <span class="placeholder-frame__hint">Ajuste de prenda y proceso · Horizontal (5:4)</span>
-                  <code class="placeholder-frame__path">images/proyecto-03-a.jpg</code>
-                </div>
-              </div>
+            <figure class="editorial-media editorial-media--portrait" data-photo-slot="images/fashion-details.jpg">
+              <img src="images/fashion-details.jpg"
+                alt="Primer plano de manos ajustando el cierre y tejido marfil de una prenda durante el fitting"
+                class="editorial-media__img editorial-media__img--detail" loading="lazy" decoding="async">
               <figcaption class="editorial-media__caption">
                 <span>Lámina A — Manos y oficio</span>
                 <span class="editorial-media__caption-accent">Fitting</span>
@@ -263,14 +252,10 @@
             </figure>
 
             <figure class="editorial-media editorial-media--runway" data-photo-slot="images/proyecto-03-b.jpg">
-              <!-- <img src="images/proyecto-03-b.jpg" alt="Retrato íntimo de modelo durante prueba de vestuario" class="editorial-media__img" loading="lazy" decoding="async"> -->
+              <img src="images/proyecto-03-b.jpg" alt="Retrato íntimo de modelo durante prueba de vestuario"
+                class="editorial-media__img" loading="lazy" decoding="async">
               <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">PROYECTO 03 · B</span>
-                  <span class="placeholder-frame__title">Pausa en el Fitting</span>
-                  <span class="placeholder-frame__hint">Retrato íntimo y natural · Vertical (3:4)</span>
-                  <code class="placeholder-frame__path">images/proyecto-03-b.jpg</code>
-                </div>
+
               </div>
               <figcaption class="editorial-media__caption">
                 <span>Lámina B — Gesto y naturalidad</span>
@@ -282,8 +267,8 @@
       </div>
     </article>
 
-    <!-- Proyecto 04 (Fondo Marfil) -->
-    <article class="project-dossier project-dossier--ivory" aria-labelledby="proyecto-04-titulo">
+    <!-- Proyecto 04 (Negro profundo) -->
+    <article class="project-dossier project-dossier--dark" aria-labelledby="proyecto-04-titulo">
       <div class="container">
         <div class="project-dossier__grid project-dossier__grid--reverse" data-reveal>
           <div class="project-dossier__info">
@@ -295,9 +280,15 @@
               Retratos de Talento &amp; Movimiento
             </h2>
             <p class="project-dossier__desc">
-              Sesiones concebidas junto a modelos y creativos para construir un portafolio expresivo, alejado de poses rígidas y centrado en la personalidad, la postura y el lenguaje corporal frente a la cámara.
+              Sesiones concebidas junto a modelos y creativos para construir un portafolio expresivo, alejado de poses
+              rígidas y centrado en la personalidad, la postura y el lenguaje corporal frente a la cámara.
             </p>
             <dl class="project-context">
+              <div class="project-context__item">
+                <dt>Fecha</dt>
+                <!-- Sustituye por la fecha real de la sesión -->
+                <dd>Fecha por confirmar</dd>
+              </div>
               <div class="project-context__item">
                 <dt>Contexto</dt>
                 <dd>Sesión individual para actualización de book y presencia editorial</dd>
@@ -315,14 +306,10 @@
 
           <div class="project-dossier__media project-dossier__media--single">
             <figure class="editorial-media editorial-media--hero" data-photo-slot="images/proyecto-04-a.jpg">
-              <!-- <img src="images/proyecto-04-a.jpg" alt="Retrato editorial de modelo con enfoque contemporáneo" class="editorial-media__img" loading="lazy" decoding="async"> -->
+              <img src="images/proyecto-04-a.jpg" alt="Retrato editorial de modelo con enfoque contemporáneo"
+                class="editorial-media__img" loading="lazy" decoding="async">
               <div class="editorial-media__placeholder" aria-hidden="true">
-                <div class="placeholder-frame">
-                  <span class="placeholder-frame__plate">PROYECTO 04 · A</span>
-                  <span class="placeholder-frame__title">Retrato de Talento</span>
-                  <span class="placeholder-frame__hint">Retrato editorial protagonista · Vertical (4:5)</span>
-                  <code class="placeholder-frame__path">images/proyecto-04-a.jpg</code>
-                </div>
+
               </div>
               <figcaption class="editorial-media__caption">
                 <span>Lámina única — Presencia y carácter</span>
@@ -335,7 +322,7 @@
     </article>
 
     <!-- Cierre editorial -->
-    <section class="page-closing page-closing--beige" aria-labelledby="proyectos-cierre">
+    <section class="page-closing page-closing--elevated" aria-labelledby="proyectos-cierre">
       <div class="page-closing__inner container" data-reveal>
         <div>
           <span class="section-eyebrow section-eyebrow--wine">Próximas colaboraciones</span>
@@ -381,4 +368,5 @@
     </div>
   </footer>
 </body>
+
 </html>
